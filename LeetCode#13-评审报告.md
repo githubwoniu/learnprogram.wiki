@@ -6,8 +6,6 @@
 
 ### 从左向右
 
-下面两种方法用的人比较少，但效率很高。
-
 #### 1. 大小判断法
 
 > 从左向右判断，若后者小于或等于当前值则相加，否则相减。
@@ -40,7 +38,7 @@
 
 - 空值检查。就算for循环或iterator循环能够处理空值，这个空值判断也是**必要的**，告诉他人**我注意到并正确处理了非法输入**。
 - 非法输入检查。如果用户输入了ABCDE？那程序就变得不稳定、不可控了，会出现异常的行为，后果很可怕。如果用map或数组来查表，那么**必须检查非法输入**。对于map来说，如果查找的值不存在，它会新建一个值，这里是0，你会说不影响结果啊，但这里需要**让他人知道你意识到了这一问题**；对于数组来说，它必须包含char类型的所有值，否则会出现数组越界的问题。
-- 迭代器使用问题。如end的使用，*的使用等等，以及迭代器能否复制，数组改变了之后迭代是否仍然有效？
+- 迭代器使用问题。如end的使用，*的使用等等，以及迭代器能否复制，数组改变了之后迭代器是否仍然有效？
 - 查表方法。在这里switch方法是最高效的。
 - 识别合法的罗马数字。如IIIII和CIXL能否识别为非法的？IIIII应该写作V，CIXL应该识别成CIX或CXLI，大家需要意识到这一问题。应对非法的罗马数字有几种方法，可以直接报错，也可以忽略后面的多余字符。
 
@@ -71,3 +69,4 @@ LL(1)的好处：全程手写，灵活可调整，人性化的出错提示；不
 | [sdeng](https://github.com/githubwoniu/learnprogram/blob/master/leetcode/13/note_sdeng.md) | 2    | LL(1)                    | 未识别IIII；识别非法字符；未检查空串     | 完善词法分析；检查空串          |
 | [wanghonglu](https://github.com/githubwoniu/learnprogram/blob/master/leetcode/13/note_wanghonglu.md) | 1    | struct[]                 | 未识别CIXL；未检查非法字符；未检查空串    | **代码有语法错误；代码格式不美观**  |
 | [whjpji](https://github.com/githubwoniu/learnprogram/blob/master/leetcode/13/note_whjpji.md) | 1    | switch                   | 未识别CIXL；忽略非法字符；未检查空串     | 检查空串                 |
+| [blh](https://github.com/githubwoniu/learnprogram/blob/master/leetcode/13/leetcode_13.md) | 1    | std::map                 | 未识别CIXL；未检查非法字符；未检查空串    | 检查非法输入；使用switch；检查空串 |
